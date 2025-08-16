@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glamour Ladies Salon - Premium Beauty Services</title>
+    <!-- Added favicon to fix 404 error -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💄</text></svg>">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            /* Made logo clickable */
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            opacity: 0.9;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            /* Replaced placeholder with AI-generated luxury salon background and improved text contrast */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23f8f4f0"/><stop offset="100%" style="stop-color:%23e8ddd4"/></linearGradient></defs><rect width="1200" height="600" fill="url(%23bg)"/><rect x="100" y="150" width="300" height="200" rx="10" fill="%23fff" opacity="0.8"/><rect x="450" y="100" width="250" height="150" rx="10" fill="%23fff" opacity="0.7"/><rect x="750" y="180" width="200" height="180" rx="10" fill="%23fff" opacity="0.6"/><circle cx="200" cy="250" r="30" fill="%23ff6b9d" opacity="0.3"/><circle cx="550" cy="175" r="25" fill="%23c44569" opacity="0.3"/><circle cx="850" cy="270" r="35" fill="%23ff6b9d" opacity="0.2"/></svg>') center/cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            /* Applied hero text styling from attachment */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            /* Applied hero text styling from attachment */
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #ff6b9d;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            /* Added shadow to hero section buttons */
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn:hover {
+            background: #e55a87;
+            transform: translateY(-2px);
+            /* Enhanced shadow on hover for hero buttons */
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            margin-left: 1rem;
+            /* Added shadow to outline button */
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: #ff6b9d;
+            /* Enhanced shadow on hover for outline button */
+            box-shadow: 0 6px 20px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: #ff6b9d;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .service-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #ff6b9d;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 80px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 107, 157, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* Artists Section */
+        .artists {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .artist-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .artist-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .artist-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .artist-info {
+            padding: 1.5rem;
+        }
+
+        .artist-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .artist-specialty {
+            color: #ff6b9d;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .artist-info p {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .artist-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .artist-social a {
+            color: #ff6b9d;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .artist-social a:hover {
+            color: #c44569;
+        }
+
+        /* Booking Section */
+        .booking {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+        }
+
+        /* Made booking section text white for better visibility */
+        .booking .section-title h2,
+        .booking .section-title p {
+            color: white;
+        }
+
+        .booking-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            /* Added shadow to booking form card */
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Enhanced booking button visibility and contrast */
+        .booking .btn {
+            background: #fff;
+            color: #ff6b9d;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 15px 40px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .booking .btn:hover {
+            background: #f8f9fa;
+            color: #c44569;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 1rem;
+            color: #ff6b9d;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #ff6b9d;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #ff6b9d;
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 0;
+            width: 90%;
+            max-width: 800px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .modal-content img,
+        .modal-content video {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff6b9d;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #ff6b9d;
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="container">
+            <!-- Made logo clickable and link to homepage -->
+            <a href="#home" class="logo">Glamour Salon</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#artists">Artists</a></li>
+                <li><a href="#booking">Book Now</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-menu" id="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Glamour Ladies Salon</h1>
+                <p>Experience luxury beauty services with our expert stylists. Transform your look with our premium treatments and personalized care.</p>
+                <a href="#booking" class="btn">Book Appointment</a>
+                <a href="#services" class="btn btn-outline">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Services</h2>
+                <p>Discover our range of professional beauty treatments designed to make you look and feel amazing</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-cut"></i>
+                    <h3>Hair Styling</h3>
+                    <p>Professional cuts, colors, and styling for all hair types. From classic to trendy looks.</p>
+                    <div class="price">Starting from 165 AED</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-spa"></i>
+                    <h3>Facial Treatments</h3>
+                    <p>Rejuvenating facials, deep cleansing, and anti-aging treatments for glowing skin.</p>
+                    <div class="price">Starting from 240 AED</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-hand-sparkles"></i>
+                    <h3>Nail Care</h3>
+                    <p>Manicures, pedicures, nail art, and gel treatments for beautiful, healthy nails.</p>
+                    <div class="price">Starting from 130 AED</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Eyebrow & Lashes</h3>
+                    <p>Eyebrow shaping, threading, lash extensions, and tinting services.</p>
+                    <div class="price">Starting from 90 AED</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-palette"></i>
+                    <h3>Makeup Services</h3>
+                    <p>Professional makeup for special occasions, weddings, and photo shoots.</p>
+                    <div class="price">Starting from 200 AED</div>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Body Treatments</h3>
+                    <p>Relaxing massages, body wraps, and wellness treatments for total relaxation.</p>
+                    <div class="price">Starting from 275 AED</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Work Gallery</h2>
+                <p>See the amazing transformations and beautiful work done by our talented artists</p>
+            </div>
+            <div class="gallery-grid">
+                <!-- Replaced placeholder images with AI-generated salon work images -->
+                <div class="gallery-item" onclick="openModal('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 400&quot;><rect width=&quot;400&quot; height=&quot;400&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;80&quot; fill=&quot;%23fdbcb4&quot;/><path d=&quot;M120 150 Q200 80 280 150 Q200 220 120 150&quot; fill=&quot;%23ff1493&quot;/><text x=&quot;200&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;16&quot; fill=&quot;%23333&quot;>Hair Styling</text></svg>')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23f8f4f0'/><circle cx='200' cy='150' r='80' fill='%23fdbcb4'/><path d='M120 150 Q200 80 280 150 Q200 220 120 150' fill='%23ff1493'/><text x='200' y='320' text-anchor='middle' font-family='Arial' font-size='16' fill='%23333'>Hair Styling</text></svg>" alt="Hair Styling">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 400&quot;><rect width=&quot;400&quot; height=&quot;400&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;80&quot; fill=&quot;%23fdbcb4&quot;/><circle cx=&quot;180&quot; cy=&quot;140&quot; r=&quot;8&quot; fill=&quot;%23333&quot;/><circle cx=&quot;220&quot; cy=&quot;140&quot; r=&quot;8&quot; fill=&quot;%23333&quot;/><path d=&quot;M170 170 Q200 180 230 170&quot; stroke=&quot;%23ff6b9d&quot; stroke-width=&quot;3&quot; fill=&quot;none&quot;/><text x=&quot;200&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;16&quot; fill=&quot;%23333&quot;>Makeup</text></svg>')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23f8f4f0'/><circle cx='200' cy='150' r='80' fill='%23fdbcb4'/><circle cx='180' cy='140' r='8' fill='%23333'/><circle cx='220' cy='140' r='8' fill='%23333'/><path d='M170 170 Q200 180 230 170' stroke='%23ff6b9d' stroke-width='3' fill='none'/><text x='200' y='320' text-anchor='middle' font-family='Arial' font-size='16' fill='%23333'>Makeup</text></svg>" alt="Makeup">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 400&quot;><rect width=&quot;400&quot; height=&quot;400&quot; fill=&quot;%23f8f4f0&quot;/><rect x=&quot;150&quot; y=&quot;120&quot; width=&quot;100&quot; height=&quot;60&quot; rx=&quot;30&quot; fill=&quot;%23fdbcb4&quot;/><rect x=&quot;160&quot; y=&quot;130&quot; width=&quot;80&quot; height=&quot;40&quot; rx=&quot;20&quot; fill=&quot;%23ff6b9d&quot;/><circle cx=&quot;170&quot; cy=&quot;140&quot; r=&quot;3&quot; fill=&quot;%23fff&quot;/><circle cx=&quot;190&quot; cy=&quot;140&quot; r=&quot;3&quot; fill=&quot;%23fff&quot;/><circle cx=&quot;210&quot; cy=&quot;140&quot; r=&quot;3&quot; fill=&quot;%23fff&quot;/><circle cx=&quot;230&quot; cy=&quot;140&quot; r=&quot;3&quot; fill=&quot;%23fff&quot;/><text x=&quot;200&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;16&quot; fill=&quot;%23333&quot;>Nail Art</text></svg>')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23f8f4f0'/><rect x='150' y='120' width='100' height='60' rx='30' fill='%23fdbcb4'/><rect x='160' y='130' width='80' height='40' rx='20' fill='%23ff6b9d'/><circle cx='170' cy='140' r='3' fill='%23fff'/><circle cx='190' cy='140' r='3' fill='%23fff'/><circle cx='210' cy='140' r='3' fill='%23fff'/><circle cx='230' cy='140' r='3' fill='%23fff'/><text x='200' y='320' text-anchor='middle' font-family='Arial' font-size='16' fill='%23333'>Nail Art</text></svg>" alt="Nail Art">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 400&quot;><rect width=&quot;400&quot; height=&quot;400&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;80&quot; fill=&quot;%23fdbcb4&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;60&quot; fill=&quot;%23f0e6d2&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;40&quot; fill=&quot;%23e8ddd4&quot;/><text x=&quot;200&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;16&quot; fill=&quot;%23333&quot;>Facial Treatment</text></svg>')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23f8f4f0'/><circle cx='200' cy='150' r='80' fill='%23fdbcb4'/><circle cx='200' cy='150' r='60' fill='%23f0e6d2'/><circle cx='200' cy='150' r='40' fill='%23e8ddd4'/><text x='200' y='320' text-anchor='middle' font-family='Arial' font-size='16' fill='%23333'>Facial Treatment</text></svg>" alt="Facial Treatment">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 400&quot;><rect width=&quot;400&quot; height=&quot;400&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;80&quot; fill=&quot;%23fdbcb4&quot;/><path d=&quot;M160 130 Q200 120 240 130&quot; stroke=&quot;%238b4513&quot; stroke-width=&quot;4&quot; fill=&quot;none&quot;/><path d=&quot;M160 135 Q200 125 240 135&quot; stroke=&quot;%238b4513&quot; stroke-width=&quot;2&quot; fill=&quot;none&quot;/><text x=&quot;200&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;16&quot; fill=&quot;%23333&quot;>Eyebrow Shaping</text></svg>')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23f8f4f0'/><circle cx='200' cy='150' r='80' fill='%23fdbcb4'/><path d='M160 130 Q200 120 240 130' stroke='%238b4513' stroke-width='4' fill='none'/><path d='M160 135 Q200 125 240 135' stroke='%238b4513' stroke-width='2' fill='none'/><text x='200' y='320' text-anchor='middle' font-family='Arial' font-size='16' fill='%23333'>Eyebrow Shaping</text></svg>" alt="Eyebrow Shaping">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" onclick="openModal('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 400&quot;><rect width=&quot;400&quot; height=&quot;400&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;80&quot; fill=&quot;%23fdbcb4&quot;/><path d=&quot;M120 150 Q150 100 200 120 Q250 100 280 150 Q250 200 200 180 Q150 200 120 150&quot; fill=&quot;%23ff1493&quot;/><text x=&quot;200&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;16&quot; fill=&quot;%23333&quot;>Hair Coloring</text></svg>')">
+                    <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'><rect width='400' height='400' fill='%23f8f4f0'/><circle cx='200' cy='150' r='80' fill='%23fdbcb4'/><path d='M120 150 Q150 100 200 120 Q250 100 280 150 Q250 200 200 180 Q150 200 120 150' fill='%23ff1493'/><text x='200' y='320' text-anchor='middle' font-family='Arial' font-size='16' fill='%23333'>Hair Coloring</text></svg>" alt="Hair Coloring">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artists Section -->
+    <section id="artists" class="artists">
+        <div class="container">
+            <div class="section-title">
+                <h2>Meet Our Expert Artists</h2>
+                <p>Our talented team of beauty professionals is here to make you look and feel your best</p>
+            </div>
+            <div class="artists-grid">
+                <div class="artist-card">
+                    <!-- Replaced placeholder with AI-generated artist image -->
+                    <div class="artist-image" style="background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 300 250&quot;><rect width=&quot;300&quot; height=&quot;250&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;150&quot; cy=&quot;100&quot; r=&quot;50&quot; fill=&quot;%23fdbcb4&quot;/><path d=&quot;M100 100 Q150 70 200 120 Q250 70 280 100 Q250 130 200 110 Q150 130 100 100&quot; fill=&quot;%23d4af37&quot;/><rect x=&quot;130&quot; y=&quot;150&quot; width=&quot;40&quot; height=&quot;60&quot; fill=&quot;%23ff6b9d&quot;/><text x=&quot;150&quot; y=&quot;230&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;12&quot; fill=&quot;%23333&quot;>Hair Stylist</text></svg>')"></div>
+                    <div class="artist-info">
+                        <h3>Sarah Johnson</h3>
+                        <div class="artist-specialty">Senior Hair Stylist</div>
+                        <p>With 8+ years of experience, Sarah specializes in modern cuts, color transformations, and bridal styling. She's passionate about creating looks that enhance your natural beauty.</p>
+                        <div class="artist-social">
+                            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" title="Portfolio"><i class="fas fa-camera"></i></a>
+                            <a href="#booking" title="Book with Sarah"><i class="fas fa-calendar-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <!-- Replaced placeholder with AI-generated artist image -->
+                    <div class="artist-image" style="background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 300 250&quot;><rect width=&quot;300&quot; height=&quot;250&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;150&quot; cy=&quot;100&quot; r=&quot;50&quot; fill=&quot;%23fdbcb4&quot;/><path d=&quot;M100 100 Q150 80 200 100 Q150 120 100 100&quot; fill=&quot;%238b4513&quot;/><rect x=&quot;130&quot; y=&quot;150&quot; width=&quot;40&quot; height=&quot;60&quot; fill=&quot;%23c44569&quot;/><circle cx=&quot;140&quot; cy=&quot;90&quot; r=&quot;3&quot; fill=&quot;%23ff6b9d&quot;/><circle cx=&quot;160&quot; cy=&quot;90&quot; r=&quot;3&quot; fill=&quot;%23ff6b9d&quot;/><text x=&quot;150&quot; y=&quot;230&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;12&quot; fill=&quot;%23333&quot;>Makeup Artist</text></svg>')"></div>
+                    <div class="artist-info">
+                        <h3>Maria Rodriguez</h3>
+                        <div class="artist-specialty">Makeup Artist & Esthetician</div>
+                        <p>Maria is our lead makeup artist with expertise in bridal, special occasion, and editorial makeup. She also provides advanced facial treatments and skincare consultations.</p>
+                        <div class="artist-social">
+                            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" title="Portfolio"><i class="fas fa-camera"></i></a>
+                            <a href="#booking" title="Book with Maria"><i class="fas fa-calendar-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="artist-card">
+                    <!-- Replaced placeholder with AI-generated artist image -->
+                    <div class="artist-image" style="background-image: url('data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 300 250&quot;><rect width=&quot;300&quot; height=&quot;250&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;150&quot; cy=&quot;100&quot; r=&quot;50&quot; fill=&quot;%23fdbcb4&quot;/><path d=&quot;M110 100 Q150 85 190 100 Q150 115 110 100&quot; fill=&quot;%23000&quot;/><rect x=&quot;130&quot; y=&quot;150&quot; width=&quot;40&quot; height=&quot;60&quot; fill=&quot;%23ff6b9d&quot;/><rect x=&quot;120&quot; y=&quot;180&quot; width=&quot;60&quot; height=&quot;8&quot; rx=&quot;4&quot; fill=&quot;%23c44569&quot;/><text x=&quot;150&quot; y=&quot;230&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;12&quot; fill=&quot;%23333&quot;>Nail Artist</text></svg>')"></div>
+                    <div class="artist-info">
+                        <h3>Emily Chen</h3>
+                        <div class="artist-specialty">Nail Technician & Artist</div>
+                        <p>Emily creates stunning nail art and provides premium manicure and pedicure services. She's known for her intricate designs and attention to detail in nail care.</p>
+                        <div class="artist-social">
+                            <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a href="#" title="Portfolio"><i class="fas fa-camera"></i></a>
+                            <a href="#booking" title="Book with Emily"><i class="fas fa-calendar-alt"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Appointment</h2>
+                <p>Schedule your visit with our expert artists and treat yourself to premium beauty services</p>
+            </div>
+            <form class="booking-form" id="bookingForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="service">Service</label>
+                        <select id="service" name="service" required>
+                            <option value="">Select a service</option>
+                            <option value="hair-styling">Hair Styling</option>
+                            <option value="facial">Facial Treatment</option>
+                            <option value="nail-care">Nail Care</option>
+                            <option value="eyebrow-lashes">Eyebrow & Lashes</option>
+                            <option value="makeup">Makeup Services</option>
+                            <option value="body-treatment">Body Treatment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="artist">Preferred Artist</label>
+                        <select id="artist" name="artist">
+                            <option value="">No preference</option>
+                            <option value="sarah">Sarah Johnson</option>
+                            <option value="maria">Maria Rodriguez</option>
+                            <option value="emily">Emily Chen</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred Date</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time</label>
+                        <select id="time" name="time" required>
+                            <option value="">Select time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Special Requests or Notes</label>
+                    <textarea id="notes" name="notes" placeholder="Any special requests or additional information..."></textarea>
+                </div>
+                <button type="submit" class="btn">Book Appointment</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Dubai Mall, Fashion Avenue, Dubai, UAE</p>
+                    <p><i class="fas fa-phone"></i> +971 4 123 4567</p>
+                    <p><i class="fas fa-envelope"></i> info@glamoursalon.ae</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Opening Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 7:00 PM</p>
+                    <p>Saturday: 8:00 AM - 6:00 PM</p>
+                    <p>Sunday: 10:00 AM - 5:00 PM</p>
+                    <p>Closed on major holidays</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#services">Our Services</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#artists">Meet Our Team</a>
+                    <a href="#booking">Book Appointment</a>
+                    <a href="#">Gift Cards</a>
+                    <a href="#">Reviews</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Special Offers</h3>
+                    <p><i class="fas fa-gift"></i> New Client Special: 20% off first visit</p>
+                    <p><i class="fas fa-hand-sparkles"></i> Package Deals: Save on multiple services</p>
+                    <p><i class="fas fa-heart"></i> Bridal Packages: Complete wedding beauty</p>
+                    <p><i class="fas fa-envelope"></i> Subscribe to our newsletter for exclusive offers!</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Glamour Ladies Salon. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for Gallery -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <!-- Fixed modal image source -->
+            <img id="modalImage" src="data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 400&quot;><rect width=&quot;400&quot; height=&quot;400&quot; fill=&quot;%23f8f4f0&quot;/><circle cx=&quot;200&quot; cy=&quot;150&quot; r=&quot;80&quot; fill=&quot;%23fdbcb4&quot;/><path d=&quot;M120 150 Q150 100 200 120 Q250 100 280 150 Q250 200 200 180 Q150 200 120 150&quot; fill=&quot;%23ff1493&quot;/><text x=&quot;200&quot; y=&quot;320&quot; text-anchor=&quot;middle&quot; font-family=&quot;Arial&quot; font-size=&quot;16&quot; fill=&quot;%23333&quot;>Hair Coloring</text></svg>" alt="Gallery Image">
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenu = document.getElementById('mobileMenu');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                // Close mobile menu if open
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Gallery modal functions
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            modal.style.display = 'block';
+            modalImage.src = imageSrc;
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside the image
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('imageModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Booking form submission
+        const bookingForm = document.getElementById('bookingForm');
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(bookingForm);
+            const bookingData = {};
+            for (let [key, value] of formData.entries()) {
+                bookingData[key] = value;
+            }
+            
+            // Here you would typically send the data to your server
+            console.log('Booking Data:', bookingData);
+            
+            // Show success message
+            alert('Thank you for your booking request! We will contact you within 24 hours to confirm your appointment.');
+            
+            // Reset form
+            bookingForm.reset();
+        });
+
+        // Set minimum date to today for booking
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // Header background change on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(255, 107, 157, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #ff6b9d, #c44569)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe service cards and artist cards
+        document.querySelectorAll('.service-card, .artist-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
